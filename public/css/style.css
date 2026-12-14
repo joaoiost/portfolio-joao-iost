@@ -1,0 +1,13 @@
+/* Ajustes sobre o Bootstrap */
+html { scroll-padding-top: 72px; }
+.card-projeto { transition: transform 0.15s, border-color 0.15s; }
+.card-projeto:hover { transform: translateY(-3px); border-color: var(--bs-success); }
+.card-destaque { border-top: 3px solid var(--bs-success); }
+.pagination { --bs-pagination-active-bg: var(--bs-success); --bs-pagination-active-border-color: var(--bs-success); }
+
+/* Foto de perfil (public/img/foto.jpg); sem a foto, mostra as iniciais */
+.foto-perfil { position: relative; width: min(260px, 60vw); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 3px solid var(--bs-success); background: var(--bs-tertiary-bg); display: grid; place-items: center; }
+.foto-perfil img { width: 100%; height: 100%; object-fit: cover; }
+.foto-iniciais { display: none; font-size: 4.5rem; font-weight: 700; color: var(--bs-success); letter-spacing: 0.05em; }
+.foto-perfil.sem-foto img { display: none; }
+.foto-perfil.sem-foto .foto-iniciais { display: block; }

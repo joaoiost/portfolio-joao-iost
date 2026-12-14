@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração — Portfólio João Iost</title>
+  <meta name="robots" content="noindex">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar border-bottom bg-body-tertiary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">joão<span class="text-success">.iost</span> <small class="text-body-secondary fw-normal">admin</small></a>
+      <a href="index.html" class="btn btn-sm btn-outline-light">Voltar ao site</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="card mb-4"><div class="card-body">
+      <h1 class="h3 mb-3">Gerenciar projetos</h1>
+      <form id="form-chave" class="d-flex gap-2">
+        <input type="password" id="chave" class="form-control" placeholder="Chave de administrador" autocomplete="current-password" aria-label="Chave de administrador" required>
+        <button type="submit" class="btn btn-success text-nowrap">Usar chave</button>
+      </form>
+      <p class="small text-body-secondary mt-2 mb-0">A chave é a variável <code>ADMIN_KEY</code> do servidor. Ela fica só nesta aba do navegador.</p>
+    </div></div>
+
+    <div class="card mb-4"><div class="card-body">
+      <h2 id="titulo-form" class="h4 mb-3">Novo projeto</h2>
+      <form id="form-projeto" class="row g-3">
+        <input type="hidden" id="id">
+        <div class="col-md-6">
+          <label for="titulo" class="form-label">Título</label>
+          <input id="titulo" class="form-control" maxlength="120" required>
+        </div>
+        <div class="col-md-6">
+          <label for="categoria-form" class="form-label">Categoria</label>
+          <input id="categoria-form" class="form-control" maxlength="40" list="lista-categorias" required>
+          <datalist id="lista-categorias"></datalist>
+        </div>
+        <div class="col-12">
+          <label for="descricao" class="form-label">Descrição</label>
+          <textarea id="descricao" class="form-control" maxlength="1000" rows="3" required></textarea>
+        </div>
+        <div class="col-md-8">
+          <label for="tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
+          <input id="tecnologias" class="form-control" maxlength="255" required>
+        </div>
+        <div class="col-md-4">
+          <label for="ano" class="form-label">Ano</label>
+          <input id="ano" class="form-control" type="number" min="2000" max="2100" required>
+        </div>
+        <div class="col-md-6">
+          <label for="link_repo" class="form-label">Link do repositório</label>
+          <input id="link_repo" class="form-control" type="url" maxlength="255" placeholder="https://">
+        </div>
+        <div class="col-md-6">
+          <label for="link_demo" class="form-label">Link da demo</label>
+          <input id="link_demo" class="form-control" type="url" maxlength="255" placeholder="https://">
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input id="destaque-form" class="form-check-input" type="checkbox">
+            <label for="destaque-form" class="form-check-label">Destaque</label>
+          </div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-success">Salvar</button>
+          <button type="button" id="cancelar" class="btn btn-outline-secondary">Cancelar</button>
+        </div>
+      </form>
+      <div id="mensagem" class="mt-3" aria-live="polite"></div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0">Projetos cadastrados</h2>
+        <form id="filtro-admin" class="d-flex gap-2">
+          <input type="search" id="busca-admin" class="form-control" placeholder="Buscar" aria-label="Buscar">
+          <select id="ordem-admin" class="form-select" aria-label="Ordenação">
+            <option value="criado:desc">Mais recentes</option>
+            <option value="titulo:asc">Título (A–Z)</option>
+            <option value="ano:desc">Ano (desc)</option>
+            <option value="ano:asc">Ano (asc)</option>
+          </select>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr><th>ID</th><th>Título</th><th>Categoria</th><th>Ano</th><th>Destaque</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+      </div>
+      <nav id="paginacao-admin" aria-label="Paginação"></nav>
+    </div></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
