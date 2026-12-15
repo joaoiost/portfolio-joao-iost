@@ -145,6 +145,19 @@ describe('Segurança e erros', () => {
     expect(res.status).toBe(400);
   });
 
+  test('JSON inválido detectado pela Vercel também retorna 400', async () => {
+    const express = require('express');
+    const simulada = express();
+    simulada.use((req, res, next) => next(Object.assign(new Error('Invalid JSON'), { statusCode: 400 })));
+    simulada.use(app);
+    // Reaproveita o tratador de erros do app montando-o depois do erro simulado
+    const tratador = app._router.stack.at(-1).handle;
+    simulada.use(tratador);
+    const res = await request(simulada).post('/api/projetos');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ erro: 'JSON inválido' });
+  });
+
   test('erro de banco retorna 500 sem detalhes', async () => {
     db.setPool({ query: () => Promise.reject(new Error('falha')) });
     jest.spyOn(console, 'error').mockImplementation(() => {});

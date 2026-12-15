@@ -88,6 +88,9 @@ describe('Perfil: foto', () => {
       });
       expect(foto.status).toBe(200);
       expect(foto.headers['content-type']).toContain(tipo);
+      expect(foto.headers['cache-control']).toBe('no-cache');
+      const versionada = await request(app).get('/api/perfil/foto?v=1');
+      expect(versionada.headers['cache-control']).toContain('immutable');
       // O pg-mem não preserva bytes fora de ASCII em BYTEA, então aqui só conferimos que a foto voltou.
       // O conteúdo byte a byte é conferido no PostgreSQL real (Neon).
       expect(foto.body.length).toBeGreaterThan(0);

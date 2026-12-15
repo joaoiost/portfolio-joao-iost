@@ -36,7 +36,9 @@ app.use('/api', (req, res) => {
 // Tratamento centralizado de erros: não expõe detalhes internos ao cliente
 // eslint-disable-next-line no-unused-vars
 app.use((erro, req, res, next) => {
-  if (erro.type === 'entity.parse.failed') {
+  // Na Vercel, o JSON inválido é detectado pela própria plataforma (statusCode 400, "Invalid JSON")
+  const jsonVercel = erro.statusCode === 400 && /json/i.test(erro.message);
+  if (erro.type === 'entity.parse.failed' || jsonVercel) {
     res.status(400).json({ erro: 'JSON inválido' });
     return;
   }

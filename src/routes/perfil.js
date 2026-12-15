@@ -40,7 +40,9 @@ router.get('/foto', async (req, res, next) => {
       res.status(404).json({ erro: 'Sem foto' });
       return;
     }
-    res.set('Cache-Control', 'public, max-age=300');
+    // Com ?v=<versão> o endereço muda a cada foto nova, então pode ficar em cache;
+    // sem versão, o navegador e a CDN sempre perguntam de novo.
+    res.set('Cache-Control', req.query.v ? 'public, max-age=31536000, immutable' : 'no-cache');
     res.type(foto.foto_tipo).send(foto.foto);
   } catch (erro) {
     next(erro);
