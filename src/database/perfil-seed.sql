@@ -3,12 +3,14 @@ INSERT INTO perfil (id, nome, cargo, resumo, sobre, formacao, atuacao, idiomas, 
   1,
   'João Iost',
   'Desenvolvedor web · Barra Mansa, RJ',
-  'Estudante de Sistemas de Informação na UniFOA e administrador do Open Caldos. Trabalho com JavaScript, React, Node.js e bancos de dados relacionais.',
-  'Sou o João Gabriel Iost, estudante do 4º período de Bacharelado em Sistemas de Informação no Centro Universitário de Volta Redonda (UniFOA).
+  'Estudante de Sistemas de Informação na UniFOA, com foco em desenvolvimento web full stack. Trabalho com JavaScript, React, Node.js e bancos de dados relacionais, unindo a formação técnica à experiência em gestão de negócios.',
+  'Sou João Gabriel Iost, estudante do 4º período do Bacharelado em Sistemas de Informação no Centro Universitário de Volta Redonda (UniFOA).
 
-Administro o Open Caldos, um restaurante onde faço de tudo um pouco. Em paralelo, desenvolvo projetos próprios e da faculdade.',
+Atuo na gestão do restaurante Open Caldos, participando de todas as frentes da operação. Essa experiência me trouxe visão prática de negócio, organização e resolução de problemas no dia a dia.
+
+Em paralelo, desenvolvo projetos acadêmicos e pessoais, como o GuardPets e o WayFit, aplicando boas práticas de código, testes automatizados e análise de qualidade.',
   'Sistemas de Informação — UniFOA (2025–)',
-  'Administração do Open Caldos · Desenvolvimento web',
+  'Gestão do restaurante Open Caldos · Desenvolvimento web',
   'Português nativo · Inglês intermediário',
   'Front-end: HTML, CSS, JavaScript, React, Bootstrap
 Back-end: Node.js, Express, Python
