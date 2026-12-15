@@ -57,6 +57,13 @@ describe('Perfil: conteúdo editável do site', () => {
     expect(res.body.erros).toHaveLength(4);
   });
 
+  test.each(['a@b', '@dominio.com', 'a@.com', 'a@dominio.', 'a b@c.com', 'a@b@c.com'])(
+    'rejeita e-mail inválido %s', async (email) => {
+      const res = await request(app).put('/api/perfil').set(admin).send({ ...perfilValido, email });
+      expect(res.status).toBe(400);
+    }
+  );
+
   test('bloqueia alteração sem chave', async () => {
     expect((await request(app).put('/api/perfil').send(perfilValido)).status).toBe(401);
     expect((await request(app).put('/api/perfil/foto').set('Content-Type', 'image/jpeg').send(JPEG)).status).toBe(401);

@@ -73,7 +73,7 @@
     try {
       await Api.requisitar(`/api/projetos/${p.id}`, { method: 'DELETE', headers: cabecalhos() });
       avisar(`Projeto "${p.titulo}" excluído.`);
-      carregar();
+      void carregar();
     } catch (erro) {
       avisar(erro.message, 'erro');
     }
@@ -104,7 +104,7 @@
       corpoTabela.replaceChildren(...dados.map(linhaTabela));
       renderizarPaginacao(paginacaoEl, paginacao, (p) => {
         paginaAtual = p;
-        carregar();
+        void carregar();
       });
     } catch (erro) {
       avisar(erro.message, 'erro');
@@ -139,16 +139,16 @@
       });
       avisar(id ? `Projeto #${salvo.id} alterado.` : `Projeto #${salvo.id} incluído.`);
       limparFormulario();
-      carregar();
-      carregarCategorias();
+      void carregar();
+      void carregarCategorias();
     } catch (erro) {
       avisar(erro.message, 'erro');
     }
   });
 
   document.getElementById('cancelar').addEventListener('click', limparFormulario);
-  buscaAdmin.addEventListener('input', debounce(() => { paginaAtual = 1; carregar(); }));
-  ordemAdmin.addEventListener('change', () => { paginaAtual = 1; carregar(); });
+  buscaAdmin.addEventListener('input', debounce(() => { paginaAtual = 1; void carregar(); }));
+  ordemAdmin.addEventListener('change', () => { paginaAtual = 1; void carregar(); });
   document.getElementById('filtro-admin').addEventListener('submit', (e) => e.preventDefault());
 
   /* ---------- Conteúdo do site (perfil) ---------- */
@@ -201,7 +201,7 @@
     try {
       await Api.requisitar('/api/perfil', { method: 'PUT', headers: cabecalhos(), body: JSON.stringify(dados) });
       avisarPerfil('Conteúdo salvo. Atualize o site para ver.');
-      carregarPerfil();
+      void carregarPerfil();
     } catch (erro) {
       avisarPerfil(erro.message, 'erro');
     }
@@ -264,7 +264,7 @@
   });
 
   if (lerChave()) avisar('Chave já definida nesta aba.');
-  carregarPerfil();
-  carregarCategorias();
-  carregar();
+  void carregarPerfil();
+  void carregarCategorias();
+  void carregar();
 })();

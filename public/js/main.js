@@ -62,7 +62,7 @@
       resumo.textContent = `${paginacao.total} projeto(s) · página ${paginacao.pagina} de ${paginacao.totalPaginas}`;
       renderizarPaginacao(paginacaoEl, paginacao, (p) => {
         paginaAtual = p;
-        carregar();
+        void carregar();
         document.getElementById('projetos').scrollIntoView({ behavior: 'smooth' });
       });
     } catch (erro) {
@@ -83,7 +83,7 @@
 
   const recarregarDoInicio = () => {
     paginaAtual = 1;
-    carregar();
+    void carregar();
   };
 
   form.addEventListener('input', debounce(recarregarDoInicio));
@@ -170,7 +170,7 @@
     }
   }
 
-  carregarPerfil();
-  carregarCategorias();
-  carregar();
+  void carregarPerfil();
+  void carregarCategorias();
+  void carregar();
 })();

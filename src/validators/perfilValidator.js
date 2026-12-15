@@ -11,7 +11,16 @@ const LIMITES = {
   habilidades: 1000
 };
 const OBRIGATORIOS = ['nome', 'resumo', 'sobre'];
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** usuario@dominio.tld, sem espaços. Sem regex para não ter custo de backtracking. */
+function emailValido(valor) {
+  if (/\s/.test(valor)) return false;
+  const partes = valor.split('@');
+  if (partes.length !== 2) return false;
+  const [usuario, dominio] = partes;
+  const ponto = dominio.lastIndexOf('.');
+  return usuario.length > 0 && ponto > 0 && ponto < dominio.length - 1;
+}
 
 /** Valida o corpo de alteração do perfil. Retorna { erros, perfil }. */
 function validarPerfil(body = {}) {
@@ -28,7 +37,7 @@ function validarPerfil(body = {}) {
   });
 
   perfil.email = texto(body.email) || null;
-  if (perfil.email && (perfil.email.length > 120 || !EMAIL.test(perfil.email))) {
+  if (perfil.email && (perfil.email.length > 120 || !emailValido(perfil.email))) {
     erros.push('O campo "email" deve ser um e-mail válido');
   }
 
