@@ -11,3 +11,5 @@ html { scroll-padding-top: 72px; }
 .foto-iniciais { display: none; font-size: 4.5rem; font-weight: 700; color: var(--bs-success); letter-spacing: 0.05em; }
 .foto-perfil.sem-foto img { display: none; }
 .foto-perfil.sem-foto .foto-iniciais { display: block; }
+.foto-perfil-sm { width: 120px; border-width: 2px; }
+.foto-perfil-sm .foto-iniciais { font-size: 2.2rem; }

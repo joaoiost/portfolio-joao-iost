@@ -30,16 +30,16 @@
     <section id="inicio" class="container py-5 my-md-5">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-4 order-lg-2">
-          <!-- Coloque a foto em public/img/foto.jpg (quadrada, ~400x400). Sem ela, aparecem as iniciais. -->
-          <div id="foto-perfil" class="foto-perfil">
-            <img id="foto" src="img/foto.jpg" alt="Foto de João Iost" width="400" height="400">
-            <span class="foto-iniciais" aria-hidden="true">JI</span>
+          <!-- A foto é enviada pela área administrativa. Sem ela, aparecem as iniciais. -->
+          <div id="foto-perfil" class="foto-perfil sem-foto">
+            <img id="foto" alt="Foto de João Iost" width="400" height="400">
+            <span id="foto-iniciais" class="foto-iniciais" aria-hidden="true">JI</span>
           </div>
         </div>
         <div class="col-lg-8 order-lg-1">
-          <p class="text-success fw-semibold mb-2">Desenvolvedor web · Barra Mansa, RJ</p>
-          <h1 class="display-4 fw-bold">Olá, eu sou o <span class="text-success">João Iost</span>.</h1>
-          <p class="lead text-body-secondary my-4">Estudante de Sistemas de Informação na UniFOA e administrador do restaurante da minha família. Trabalho com JavaScript, React, Node.js e bancos de dados relacionais.</p>
+          <p id="perfil-cargo" class="text-success fw-semibold mb-2">Desenvolvedor web · Barra Mansa, RJ</p>
+          <h1 class="display-4 fw-bold">Olá, eu sou o <span id="perfil-nome" class="text-success">João Iost</span>.</h1>
+          <p id="perfil-resumo" class="lead text-body-secondary my-4">Estudante de Sistemas de Informação na UniFOA e administrador do restaurante da minha família. Trabalho com JavaScript, React, Node.js e bancos de dados relacionais.</p>
           <a href="#projetos" class="btn btn-success btn-lg me-2">Ver projetos</a>
           <a href="#contato" class="btn btn-outline-light btn-lg">Falar comigo</a>
         </div>
@@ -49,15 +49,15 @@
     <section id="sobre" class="container py-5 border-top">
       <h2 class="mb-4">Sobre mim</h2>
       <div class="row g-4">
-        <div class="col-lg-7 text-body-secondary">
+        <div id="perfil-sobre" class="col-lg-7 text-body-secondary">
           <p>Sou o João Gabriel Iost, estudante do 4º período de <strong class="text-body">Bacharelado em Sistemas de Informação</strong> no Centro Universitário de Volta Redonda (UniFOA).</p>
           <p>Administro o restaurante da minha família, um negócio pequeno onde faço de tudo um pouco. Em paralelo, desenvolvo projetos próprios e da faculdade.</p>
         </div>
         <div class="col-lg-5">
           <ul class="list-group">
-            <li class="list-group-item"><strong>Formação</strong><br><span class="text-body-secondary">Sistemas de Informação — UniFOA (2025–)</span></li>
-            <li class="list-group-item"><strong>Atuação</strong><br><span class="text-body-secondary">Administração do restaurante da família · Desenvolvimento web</span></li>
-            <li class="list-group-item"><strong>Idiomas</strong><br><span class="text-body-secondary">Português nativo · Inglês intermediário</span></li>
+            <li class="list-group-item"><strong>Formação</strong><br><span id="perfil-formacao" class="text-body-secondary">Sistemas de Informação — UniFOA (2025–)</span></li>
+            <li class="list-group-item"><strong>Atuação</strong><br><span id="perfil-atuacao" class="text-body-secondary">Administração do restaurante da família · Desenvolvimento web</span></li>
+            <li class="list-group-item"><strong>Idiomas</strong><br><span id="perfil-idiomas" class="text-body-secondary">Português nativo · Inglês intermediário</span></li>
           </ul>
         </div>
       </div>
@@ -103,7 +103,7 @@
 
     <section id="habilidades" class="container py-5 border-top">
       <h2 class="mb-4">Habilidades</h2>
-      <div class="row g-4">
+      <div id="perfil-habilidades" class="row g-4">
         <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
           <h3 class="h5">Front-end</h3>
           <span class="badge text-bg-secondary">HTML</span> <span class="badge text-bg-secondary">CSS</span> <span class="badge text-bg-secondary">JavaScript</span> <span class="badge text-bg-secondary">React</span> <span class="badge text-bg-secondary">Bootstrap</span>
@@ -127,15 +127,15 @@
       <div class="card text-center"><div class="card-body p-5">
         <h2 class="mb-3">Contato</h2>
         <p class="text-body-secondary mb-4">Tem um projeto ou uma vaga? Me chama.</p>
-        <a class="btn btn-success m-1" href="mailto:joaogabrieliost06@gmail.com">joaogabrieliost06@gmail.com</a>
-        <a class="btn btn-outline-light m-1" href="https://www.linkedin.com/in/jo%C3%A3o-iost-639773387" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn btn-outline-light m-1" href="https://github.com/joaoiost" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="contato-email" class="btn btn-success m-1" href="mailto:joaogabrieliost06@gmail.com">joaogabrieliost06@gmail.com</a>
+        <a id="contato-linkedin" class="btn btn-outline-light m-1" href="https://www.linkedin.com/in/jo%C3%A3o-iost-639773387" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="contato-github" class="btn btn-outline-light m-1" href="https://github.com/joaoiost" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div></div>
     </section>
   </main>
 
   <footer class="container py-4 border-top d-flex justify-content-between small text-body-secondary">
-    <span>© 2026 João Iost</span>
+    <span id="perfil-rodape">© 2026 João Iost</span>
     <a href="admin.html" class="link-secondary">Área administrativa</a>
   </footer>
 

@@ -151,7 +151,120 @@
   ordemAdmin.addEventListener('change', () => { paginaAtual = 1; carregar(); });
   document.getElementById('filtro-admin').addEventListener('submit', (e) => e.preventDefault());
 
+  /* ---------- Conteúdo do site (perfil) ---------- */
+
+  const camposPerfil = ['nome', 'cargo', 'resumo', 'sobre', 'formacao', 'atuacao', 'idiomas', 'habilidades', 'email', 'linkedin', 'github'];
+  const formPerfil = document.getElementById('form-perfil');
+  const mensagemPerfil = document.getElementById('mensagem-perfil');
+  const caixaFoto = document.getElementById('admin-foto');
+  const imgFoto = document.getElementById('admin-foto-img');
+  const arquivoFoto = document.getElementById('foto-arquivo');
+  const LADO_FOTO = 480;
+
+  function avisarPerfil(texto, tipo = 'ok') {
+    mensagemPerfil.textContent = texto;
+    mensagemPerfil.className = tipo === 'erro' ? 'alert alert-danger mt-3 mb-0' : 'alert alert-success mt-3 mb-0';
+  }
+
+  function mostrarFotoAdmin(temFoto) {
+    if (!temFoto) {
+      caixaFoto.classList.add('sem-foto');
+      imgFoto.removeAttribute('src');
+      return;
+    }
+    imgFoto.onload = () => caixaFoto.classList.remove('sem-foto');
+    imgFoto.onerror = () => caixaFoto.classList.add('sem-foto');
+    imgFoto.src = `/api/perfil/foto?v=${Date.now()}`;
+  }
+
+  async function carregarPerfil() {
+    try {
+      const perfil = await Api.requisitar('/api/perfil');
+      camposPerfil.forEach((c) => {
+        document.getElementById(`p-${c}`).value = perfil[c] ?? '';
+      });
+      const partes = perfil.nome.trim().split(/\s+/);
+      document.getElementById('admin-foto-iniciais').textContent =
+        (partes[0][0] + (partes.length > 1 ? partes.at(-1)[0] : '')).toUpperCase();
+      mostrarFotoAdmin(perfil.tem_foto);
+    } catch (erro) {
+      avisarPerfil(`Não foi possível carregar o conteúdo: ${erro.message}`, 'erro');
+    }
+  }
+
+  formPerfil.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dados = {};
+    camposPerfil.forEach((c) => {
+      dados[c] = document.getElementById(`p-${c}`).value.trim();
+    });
+    try {
+      await Api.requisitar('/api/perfil', { method: 'PUT', headers: cabecalhos(), body: JSON.stringify(dados) });
+      avisarPerfil('Conteúdo salvo. Atualize o site para ver.');
+      carregarPerfil();
+    } catch (erro) {
+      avisarPerfil(erro.message, 'erro');
+    }
+  });
+
+  /** Lê a imagem escolhida, corta no centro em quadrado e reduz para JPEG. */
+  function prepararFoto(arquivo) {
+    return new Promise((resolve, reject) => {
+      const leitor = new FileReader();
+      leitor.onerror = () => reject(new Error('Não foi possível ler o arquivo'));
+      leitor.onload = () => {
+        const imagem = new Image();
+        imagem.onerror = () => reject(new Error('Esse arquivo não parece ser uma imagem'));
+        imagem.onload = () => {
+          const lado = Math.min(imagem.naturalWidth, imagem.naturalHeight);
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = Math.min(LADO_FOTO, lado);
+          canvas.getContext('2d').drawImage(
+            imagem,
+            (imagem.naturalWidth - lado) / 2, (imagem.naturalHeight - lado) / 2, lado, lado,
+            0, 0, canvas.width, canvas.height
+          );
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Falha ao converter a imagem'))), 'image/jpeg', 0.85);
+        };
+        imagem.src = leitor.result;
+      };
+      leitor.readAsDataURL(arquivo);
+    });
+  }
+
+  arquivoFoto.addEventListener('change', async () => {
+    const arquivo = arquivoFoto.files[0];
+    if (!arquivo) return;
+    try {
+      avisarPerfil('Enviando foto…');
+      const blob = await prepararFoto(arquivo);
+      await Api.requisitar('/api/perfil/foto', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'image/jpeg', 'x-admin-key': lerChave() },
+        body: blob
+      });
+      avisarPerfil('Foto enviada. Atualize o site para ver.');
+      mostrarFotoAdmin(true);
+    } catch (erro) {
+      avisarPerfil(erro.message, 'erro');
+    } finally {
+      arquivoFoto.value = '';
+    }
+  });
+
+  document.getElementById('foto-remover').addEventListener('click', async () => {
+    if (!confirm('Remover a foto de perfil?')) return;
+    try {
+      await Api.requisitar('/api/perfil/foto', { method: 'DELETE', headers: { 'x-admin-key': lerChave() } });
+      avisarPerfil('Foto removida.');
+      mostrarFotoAdmin(false);
+    } catch (erro) {
+      avisarPerfil(erro.message, 'erro');
+    }
+  });
+
   if (lerChave()) avisar('Chave já definida nesta aba.');
+  carregarPerfil();
   carregarCategorias();
   carregar();
 })();

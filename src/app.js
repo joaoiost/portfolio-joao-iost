@@ -2,6 +2,7 @@ const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
 const projetosRouter = require('./routes/projetos');
+const perfilRouter = require('./routes/perfil');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/projetos', projetosRouter);
+app.use('/api/perfil', perfilRouter);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ erro: 'Rota não encontrada' });
@@ -36,6 +38,10 @@ app.use('/api', (req, res) => {
 app.use((erro, req, res, next) => {
   if (erro.type === 'entity.parse.failed') {
     res.status(400).json({ erro: 'JSON inválido' });
+    return;
+  }
+  if (erro.type === 'entity.too.large') {
+    res.status(413).json({ erro: 'Arquivo grande demais' });
     return;
   }
   console.error(erro);

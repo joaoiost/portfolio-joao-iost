@@ -31,6 +31,13 @@ Trabalho individual — UniFOA, Sistemas de Informação — disciplinas **DBE2*
 | POST | `/api/projetos` | Inclui (exige header `x-admin-key`) |
 | PUT | `/api/projetos/:id` | Altera (exige header `x-admin-key`) |
 | DELETE | `/api/projetos/:id` | Exclui (exige header `x-admin-key`) |
+| GET | `/api/perfil` | Conteúdo do site (nome, textos, habilidades, contatos) |
+| PUT | `/api/perfil` | Altera o conteúdo (exige header `x-admin-key`) |
+| GET | `/api/perfil/foto` | Foto de perfil |
+| PUT | `/api/perfil/foto` | Envia a foto: corpo binário JPG/PNG/WebP até 2 MB (exige header `x-admin-key`) |
+| DELETE | `/api/perfil/foto` | Remove a foto (exige header `x-admin-key`) |
+
+Todo o conteúdo do site, não só os projetos, é editado em `admin.html` e fica salvo no banco, na tabela `perfil` (`src/database/perfil.sql`). A foto é guardada no próprio banco (`BYTEA`), porque a Vercel não tem disco permanente.
 
 Parâmetros de consulta de `GET /api/projetos`:
 

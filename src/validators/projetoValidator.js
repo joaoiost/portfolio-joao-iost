@@ -1,4 +1,5 @@
 const { COLUNAS_ORDENACAO } = require('../repositories/projetoRepository');
+const { texto, urlValida } = require('./comum');
 
 const LIMITE_PADRAO = 6;
 const LIMITE_MAXIMO = 50;
@@ -6,19 +7,6 @@ const LIMITE_MAXIMO = 50;
 function inteiroPositivo(valor, padrao) {
   const n = Number.parseInt(valor, 10);
   return Number.isInteger(n) && n > 0 ? n : padrao;
-}
-
-function texto(valor) {
-  return typeof valor === 'string' ? valor.trim() : '';
-}
-
-function urlValida(valor) {
-  try {
-    const url = new URL(valor);
-    return url.protocol === 'https:' || url.protocol === 'http:';
-  } catch {
-    return false;
-  }
 }
 
 /** Normaliza os parâmetros de consulta (paginação, filtros e ordenação). */

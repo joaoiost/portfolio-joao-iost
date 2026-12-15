@@ -91,12 +91,86 @@
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('reset', () => setTimeout(recarregarDoInicio, 0));
 
-  // Sem public/img/foto.jpg, mostra as iniciais no lugar da foto
-  const foto = document.getElementById('foto');
-  const semFoto = () => document.getElementById('foto-perfil').classList.add('sem-foto');
-  if (foto.complete && foto.naturalWidth === 0) semFoto();
-  else foto.addEventListener('error', semFoto);
+  /* ---------- Conteúdo editável (vem de /api/perfil) ---------- */
 
+  function definirTexto(id, valor) {
+    const elemento = document.getElementById(id);
+    if (elemento && valor !== undefined && valor !== null) elemento.textContent = valor;
+  }
+
+  function definirLink(id, href, texto) {
+    const elemento = document.getElementById(id);
+    if (!elemento) return;
+    elemento.hidden = !href;
+    if (href) elemento.href = href;
+    if (texto) elemento.textContent = texto;
+  }
+
+  function iniciais(nome) {
+    const partes = nome.trim().split(/\s+/);
+    const ultima = partes.length > 1 ? partes.at(-1)[0] : '';
+    return (partes[0][0] + ultima).toUpperCase();
+  }
+
+  function mostrarFoto(perfil) {
+    const caixa = document.getElementById('foto-perfil');
+    const foto = document.getElementById('foto');
+    foto.alt = `Foto de ${perfil.nome}`;
+    if (!perfil.tem_foto) {
+      caixa.classList.add('sem-foto');
+      return;
+    }
+    foto.addEventListener('load', () => caixa.classList.remove('sem-foto'), { once: true });
+    foto.addEventListener('error', () => caixa.classList.add('sem-foto'), { once: true });
+    foto.src = `/api/perfil/foto?v=${encodeURIComponent(perfil.atualizado_em)}`;
+  }
+
+  /** "Grupo: item, item" por linha → cards de habilidades. */
+  function mostrarHabilidades(texto) {
+    const grupos = texto.split('\n').map((linha) => linha.trim()).filter(Boolean).map((linha) => {
+      const [titulo, ...resto] = linha.split(':');
+      const itens = resto.join(':').split(',').map((i) => i.trim()).filter(Boolean);
+      return { titulo: titulo.trim(), itens };
+    });
+    if (!grupos.length) return;
+    document.getElementById('perfil-habilidades').replaceChildren(...grupos.map((g) =>
+      el('div', { classe: 'col-sm-6 col-lg-3' }, [
+        el('div', { classe: 'card h-100' }, [
+          el('div', { classe: 'card-body d-flex flex-wrap gap-1 align-content-start' }, [
+            el('h3', { classe: 'h5 w-100', texto: g.titulo }),
+            ...g.itens.map((i) => el('span', { classe: 'badge text-bg-secondary', texto: i }))
+          ])
+        ])
+      ])));
+  }
+
+  async function carregarPerfil() {
+    try {
+      const perfil = await Api.requisitar('/api/perfil');
+      document.title = `${perfil.nome} — Portfólio`;
+      definirTexto('perfil-nome', perfil.nome);
+      definirTexto('perfil-cargo', perfil.cargo);
+      definirTexto('perfil-resumo', perfil.resumo);
+      definirTexto('perfil-formacao', perfil.formacao);
+      definirTexto('perfil-atuacao', perfil.atuacao);
+      definirTexto('perfil-idiomas', perfil.idiomas);
+      definirTexto('perfil-rodape', `© ${new Date().getFullYear()} ${perfil.nome}`);
+      definirTexto('foto-iniciais', iniciais(perfil.nome));
+
+      const paragrafos = perfil.sobre.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+      document.getElementById('perfil-sobre').replaceChildren(...paragrafos.map((p) => el('p', { texto: p })));
+
+      mostrarHabilidades(perfil.habilidades);
+      definirLink('contato-email', perfil.email ? `mailto:${perfil.email}` : '', perfil.email);
+      definirLink('contato-linkedin', perfil.linkedin);
+      definirLink('contato-github', perfil.github);
+      mostrarFoto(perfil);
+    } catch {
+      // Sem a API, o site mostra o texto que já está no HTML
+    }
+  }
+
+  carregarPerfil();
   carregarCategorias();
   carregar();
 })();

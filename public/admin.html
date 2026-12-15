@@ -27,6 +27,79 @@
     </div></div>
 
     <div class="card mb-4"><div class="card-body">
+      <h2 class="h4 mb-1">Conteúdo do site</h2>
+      <p class="small text-body-secondary mb-4">Tudo o que aparece no topo, em "Sobre mim", em "Habilidades" e em "Contato".</p>
+
+      <div class="d-flex flex-wrap align-items-center gap-4 mb-4">
+        <div id="admin-foto" class="foto-perfil foto-perfil-sm sem-foto m-0">
+          <img id="admin-foto-img" alt="Foto atual" width="400" height="400">
+          <span id="admin-foto-iniciais" class="foto-iniciais" aria-hidden="true">JI</span>
+        </div>
+        <div class="d-grid gap-2">
+          <label for="foto-arquivo" class="form-label mb-0">Foto de perfil</label>
+          <input id="foto-arquivo" class="form-control" type="file" accept="image/jpeg,image/png,image/webp">
+          <div class="d-flex gap-2">
+            <button type="button" id="foto-remover" class="btn btn-sm btn-outline-danger">Remover foto</button>
+          </div>
+          <span class="small text-body-secondary">JPG, PNG ou WebP. A foto é cortada em quadrado e reduzida antes de enviar.</span>
+        </div>
+      </div>
+
+      <form id="form-perfil" class="row g-3">
+        <div class="col-md-6">
+          <label for="p-nome" class="form-label">Nome</label>
+          <input id="p-nome" class="form-control" maxlength="80" required>
+        </div>
+        <div class="col-md-6">
+          <label for="p-cargo" class="form-label">Linha acima do nome</label>
+          <input id="p-cargo" class="form-control" maxlength="120" placeholder="Desenvolvedor web · Cidade, UF">
+        </div>
+        <div class="col-12">
+          <label for="p-resumo" class="form-label">Texto do topo</label>
+          <textarea id="p-resumo" class="form-control" maxlength="400" rows="2" required></textarea>
+        </div>
+        <div class="col-12">
+          <label for="p-sobre" class="form-label">Sobre mim</label>
+          <textarea id="p-sobre" class="form-control" maxlength="2000" rows="5" required></textarea>
+          <div class="form-text">Deixe uma linha em branco entre um parágrafo e outro.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="p-formacao" class="form-label">Formação</label>
+          <input id="p-formacao" class="form-control" maxlength="200">
+        </div>
+        <div class="col-md-4">
+          <label for="p-atuacao" class="form-label">Atuação</label>
+          <input id="p-atuacao" class="form-control" maxlength="200">
+        </div>
+        <div class="col-md-4">
+          <label for="p-idiomas" class="form-label">Idiomas</label>
+          <input id="p-idiomas" class="form-control" maxlength="200">
+        </div>
+        <div class="col-12">
+          <label for="p-habilidades" class="form-label">Habilidades</label>
+          <textarea id="p-habilidades" class="form-control font-monospace" maxlength="1000" rows="4"></textarea>
+          <div class="form-text">Uma linha por grupo, no formato <code>Grupo: item, item, item</code>. Cada linha vira um card.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="p-email" class="form-label">E-mail</label>
+          <input id="p-email" class="form-control" type="email" maxlength="120">
+        </div>
+        <div class="col-md-4">
+          <label for="p-linkedin" class="form-label">LinkedIn</label>
+          <input id="p-linkedin" class="form-control" type="url" maxlength="255" placeholder="https://">
+        </div>
+        <div class="col-md-4">
+          <label for="p-github" class="form-label">GitHub</label>
+          <input id="p-github" class="form-control" type="url" maxlength="255" placeholder="https://">
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success">Salvar conteúdo</button>
+        </div>
+      </form>
+      <div id="mensagem-perfil" class="mt-3" aria-live="polite"></div>
+    </div></div>
+
+    <div class="card mb-4"><div class="card-body">
       <h2 id="titulo-form" class="h4 mb-3">Novo projeto</h2>
       <form id="form-projeto" class="row g-3">
         <input type="hidden" id="id">
