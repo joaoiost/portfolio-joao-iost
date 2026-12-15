@@ -1,5 +1,10 @@
 {
   "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "src/database/*.sql"
+    }
+  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" }
   ]
